@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanasha Aulia • Database, Web & Network Engineer Portfolio</title>
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --border: #1f2937;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+            --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Canvas Animasi Latar Belakang Jaringan Node */
+        #dbCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.42;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 13, 22, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            letter-spacing: 0.3px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-emerald);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 36px 20px 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+            padding: 28px 0 56px;
+        }
+
+        .badge-db {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--accent-emerald);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 5px 12px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 40px;
+            line-height: 1.18;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
+        /* Bagian Ketertarikan (Core Interests) di Kiri */
+        .interests-wrapper {
+            margin-bottom: 26px;
+        }
+
+        .interests-label {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .interests-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .interest-pill {
+            background: rgba(17, 24, 39, 0.9);
+            border: 1px solid #263244;
+            color: var(--text-primary);
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.25s;
+        }
+
+        .interest-pill:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: #090d16;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #22d3ee;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        /* Kolom Kanan: Kartu Foto Portrait Futuristik + Highlight Ketertarikan */
+        .photo-showcase {
+            position: relative;
+            background: linear-gradient(145deg, #111827, #0b101b);
+            border: 1px solid #233044;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(6, 182, 212, 0.12);
+            transition: 0.35s ease;
+        }
+
+        .photo-showcase:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.7), 0 0 38px rgba(6, 182, 212, 0.22);
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 310px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            background: #060910;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            transform: scale(1.18);
+            transition: transform 0.45s ease;
+        }
+
+        .photo-showcase:hover .photo-container img {
+            transform: scale(1.24);
+        }
+
+        /* Overlay gradient halus di bawah foto */
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(9, 13, 22, 0.95) 10%, rgba(9, 13, 22, 0.55) 60%, transparent 100%);
+            padding: 28px 16px 14px;
+        }
+
+        .photo-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .photo-tagline {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--accent-cyan);
+            margin-top: 2px;
+        }
+
+        .photo-caption-box {
+            margin-top: 14px;
+            background: rgba(6, 9, 16, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .photo-caption-box strong {
+            color: var(--accent-emerald);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* Section Title */
+        .section-header {
+            margin: 48px 0 22px;
+            border-left: 3px solid var(--accent-cyan);
+            padding-left: 14px;
+        }
+
+        .section-header span {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-cyan);
+        }
+
+        .section-header h2 {
+            font-size: 23px;
+            margin-top: 2px;
+        }
+
+        /* Grid Proyek */
+        .schema-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(6, 182, 212, 0.12);
+        }
+
+        .table-head {
+            background: #182234;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .table-tag {
+            font-size: 10px;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .schema-rows {
+            padding: 14px 16px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+
+        .s-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .s-row:last-child { border-bottom: none; }
+
+        .col-key { color: var(--accent-amber); font-weight: bold; }
+        .col-type { color: var(--accent-emerald); }
+        .col-desc {
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            flex-grow: 1;
+        }
+
+        /* Experience Log Style */
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .exp-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .exp-role {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .exp-org {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: var(--accent-cyan);
+            margin-bottom: 6px;
+        }
+
+        .exp-desc {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        .exp-badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            background: #1f2937;
+            color: var(--accent-emerald);
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        /* Tech Stack Matrix */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .skill-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .skill-box h4 {
+            font-family: var(--font-mono);
+            color: var(--accent-emerald);
+            font-size: 13.5px;
+            margin-bottom: 8px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: #1f2937;
+            color: #d1d5db;
+            font-size: 11.5px;
+            padding: 4px 9px;
+            border-radius: 5px;
+            font-family: var(--font-mono);
+        }
+
+        /* Contact Cards */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.12);
+        }
+
+        .contact-label {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+        }
+
+        .contact-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            word-break: break-all;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 820px) {
+            .hero { grid-template-columns: 1fr; }
+            .exp-item { flex-direction: column; }
+            .nav-links { gap: 14px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="dbCanvas"></canvas>
+
+<nav>
+    <div class="logo">
+        <span class="status-dot"></span>
+        <span>Shanasha Aulia</span>
+    </div>
+    <div class="nav-links">
+        <a href="#projects">Proyek</a>
+        <a href="#experience">Pengalaman</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#contact">Kontak</a>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Kolom Kiri: Perkenalan & Ketertarikan -->
+        <div>
+            <div class="badge-db">● OPEN TO WORK • IT & DATABASE SPECIALIST</div>
+            <h1>Halo, Saya <span>Shanasha Aulia</span></h1>
+            <p class="hero-desc">
+                Profesional IT dengan keahlian pada perancangan arsitektur basis data relasional, pengembangan aplikasi web transaksional, keamanan sistem, serta konfigurasi infrastruktur jaringan.
+            </p>
+
+            <!-- Highlight Ketertarikan Utama -->
+            <div class="interests-wrapper">
+                <span class="interests-label">Area Ketertarikan & Fokus Karier</span>
+                <div class="interests-pills">
+                    <div class="interest-pill"><span class="pill-dot"></span>Database Architecture & SQL</div>
+                    <div class="interest-pill"><span class="pill-dot"></span>Full-Stack Web Engineering</div>
+                    <div class="interest-pill"><span class="pill-dot"></span>Network & Cyber Security</div>
+                    <div class="interest-pill"><span class="pill-dot"></span>System & Data Analysis</div>
+                </div>
+            </div>
+
+            <div class="hero-btns">
+                <a href="#projects" class="btn-primary">Lihat Portofolio Proyek</a>
+                <a href="#contact" class="btn-outline">Hubungi Saya</a>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Foto Utama & Ketertarikan -->
+        <div class="photo-showcase">
+            <div class="photo-container">
+                <img src="Foto forto.jpeg" alt="Foto Profil Shanasha Aulia">
+                <div class="photo-overlay">
+                    <div class="photo-name">Shanasha Aulia</div>
+                    <div class="photo-tagline">Database • Web Dev • Network Infrastructure</div>
+                </div>
+            </div>
+            <div class="photo-caption-box">
+                <strong>CURRENT PASSION & OBJECTIVE</strong>
+                Antusias membangun sistem informasi yang terstruktur, aman dari celah keamanan data, serta merancang topologi jaringan yang andal untuk kebutuhan operasional modern.
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Proyek -->
+    <div class="section-header" id="projects">
+        <span>-- FEATURED TECHNICAL PROJECTS</span>
+        <h2>Portofolio Proyek & Sistem</h2>
+    </div>
+
+    <div class="schema-grid">
+        <!-- Proyek 1: Enterprise CRUD & Database -->
+        <div class="table-card">
+            <div class="table-head">
+                <span>sys_inventory_management</span>
+                <span class="table-tag">FULL-STACK & DB</span>
+            </div>
+            <div class="schema-rows">
+                <div class="s-row"><span class="col-key">PK item_code</span><span class="col-type">VARCHAR(20)</span></div>
+                <div class="s-row"><span>db_engine</span><span class="col-type">MySQL & SQLite PDO</span></div>
+                <div class="s-row"><span>backend_stack</span><span class="col-type">PHP / Python Flask</span></div>
+                <div class="s-row"><span>data_integrity</span><span class="col-type">TRY_CATCH_ROLLBACK</span></div>
+            </div>
+            <div class="col-desc">
+                Membangun sistem manajemen inventaris, perpustakaan, dan katalog toko berbasis web dengan validasi input ketat serta transaksi database terstruktur.
+            </div>
+        </div>
+
+        <!-- Proyek 2: Ujikom Cisco Network Infrastructure -->
+        <div class="table-card">
+            <div class="table-head">
+                <span>net_cisco_infrastructure</span>
+                <span class="table-tag">UJIKOM CISCO</span>
+            </div>
+            <div class="schema-rows">
+                <div class="s-row"><span class="col-key">PK topology_id</span><span class="col-type">CCNA_SRWE</span></div>
+                <div class="s-row"><span>routing_switch</span><span class="col-type">VLAN, Inter-VLAN, Static</span></div>
+                <div class="s-row"><span>services</span><span class="col-type">Wireless, VoIP & DHCP</span></div>
+                <div class="s-row"><span>device_security</span><span class="col-type">SSH Hardening & ACL</span></div>
+            </div>
+            <div class="col-desc">
+                Perancangan dan implementasi topologi jaringan terintegrasi untuk uji kompetensi Cisco mencakup segmentasi VLAN, routing, layanan VoIP, wireless, dan pengamanan akses SSH.
+            </div>
+        </div>
+
+        <!-- Proyek 3: Database Security & SQL Injection Mitigation -->
+        <div class="table-card">
+            <div class="table-head">
+                <span>sec_sql_audit_engine</span>
+                <span class="table-tag">DB SECURITY</span>
+            </div>
+            <div class="schema-rows">
+                <div class="s-row"><span class="col-key">PK audit_id</span><span class="col-type">INT PRIMARY KEY</span></div>
+                <div class="s-row"><span>vulnerability</span><span class="col-type">SQL Injection & Auth</span></div>
+                <div class="s-row"><span>remediation</span><span class="col-type">Prepared Statements</span></div>
+                <div class="s-row"><span>network_audit</span><span class="col-type">Nmap Port & Firewall</span></div>
+            </div>
+            <div class="col-desc">
+                Pengujian celah keamanan database (SQL Injection), audit port jaringan lokal dengan Nmap, serta penerapan query berparameter untuk melindungi integritas data.
+            </div>
+        </div>
+
+        <!-- Proyek 4: Fintech E-Money & System Analysis -->
+        <div class="table-card">
+            <div class="table-head">
+                <span>fin_emoney_topup_flow</span>
+                <span class="table-tag">SYSTEM ANALYST</span>
+            </div>
+            <div class="schema-rows">
+                <div class="s-row"><span class="col-key">PK trx_id</span><span class="col-type">UUID</span></div>
+                <div class="s-row"><span>payment_rail</span><span class="col-type">BI-FAST & NFC Update</span></div>
+                <div class="s-row"><span>fee_allocation</span><span class="col-type">DECIMAL(10,2) SPLIT</span></div>
+                <div class="s-row"><span>architecture</span><span class="col-type">DFD, UML & XMI</span></div>
+            </div>
+            <div class="col-desc">
+                Perancangan arsitektur alur transaksi top-up e-money lintas platform, penanganan skenario gagal NFC, serta pemodelan DFD dan Sequence Diagram.
+            </div>
+        </div>
+
+        <!-- Proyek 5: Computer Vision & Data Processing -->
+        <div class="table-card">
+            <div class="table-head">
+                <span>cv_image_analytics</span>
+                <span class="table-tag">PYTHON & DATA</span>
+            </div>
+            <div class="schema-rows">
+                <div class="s-row"><span class="col-key">PK pipeline_id</span><span class="col-type">VARCHAR(32)</span></div>
+                <div class="s-row"><span>processing</span><span class="col-type">Morphology & Filtering</span></div>
+                <div class="s-row"><span>tech_stack</span><span class="col-type">Python, OpenCV, Pandas</span></div>
+                <div class="s-row"><span>publication</span><span class="col-type">Medium & GitHub</span></div>
+            </div>
+            <div class="col-desc">
+                Pengembangan pipeline pengolahan citra digital dan analisis data tabular menggunakan Python serta publikasi artikel dokumentasi teknis di Medium.
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Pengalaman Praktis & Sertifikasi -->
+    <div class="section-header" id="experience">
+        <span>-- EXPERIENCE & CERTIFICATIONS</span>
+        <h2>Pengalaman Praktis & Kredensial</h2>
+    </div>
+
+    <div class="exp-list">
+        <div class="exp-item">
+            <div>
+                <div class="exp-role">Network & Security Infrastructure Specialist (Certified)</div>
+                <div class="exp-org">Cisco Networking Academy • CCNA: Switching, Routing & Wireless Essentials</div>
+                <div class="exp-desc">
+                    Tersertifikasi dan lulus uji kompetensi dalam konfigurasi routing, switching, jaringan nirkabel, VoIP, keamanan akses SSH, serta analisis keamanan web (OWASP) dan pemindaian jaringan menggunakan Nmap.
+                </div>
+            </div>
+            <span class="exp-badge">CERTIFIED</span>
+        </div>
+
+        <div class="exp-item">
+            <div>
+                <div class="exp-role">Full-Stack Web & Database Developer (Project-Based)</div>
+                <div class="exp-org">PHP • Python Flask • MySQL • SQLite • AWS EC2</div>
+                <div class="exp-desc">
+                    Merancang skema database relasional, membangun aplikasi web CRUD dengan penanganan exception terstruktur, mengelola server web Apache di lingkungan cloud Linux (AWS EC2), serta melakukan otomatisasi pengujian form.
+                </div>
+            </div>
+            <span class="exp-badge">2025 – 2026</span>
+        </div>
+
+        <div class="exp-item">
+            <div>
+                <div class="exp-role">Technical Writer & Operations Support</div>
+                <div class="exp-org">Medium Technical Publication • Admin Sales & Data Reporting</div>
+                <div class="exp-desc">
+                    Menulis artikel teknis mengenai pemrosesan data dan citra berbasis Python di Medium, serta menguasai pengolahan data bisnis menggunakan Excel Pivot Table, sistem CRM, dan ERP.
+                </div>
+            </div>
+            <span class="exp-badge">ACTIVE</span>
+        </div>
+    </div>
+
+    <!-- Section Keahlian -->
+    <div class="section-header" id="skills">
+        <span>-- CORE COMPETENCIES & TOOLS</span>
+        <h2>Keahlian Teknis & Tools</h2>
+    </div>
+
+    <div class="skills-grid">
+        <div class="skill-box">
+            <h4>[01] Database Engineering</h4>
+            <div class="skill-tags">
+                <span class="tag">MySQL / MariaDB</span>
+                <span class="tag">SQLite (PDO)</span>
+                <span class="tag">ERD & Normalisasi</span>
+                <span class="tag">SQL Security</span>
+            </div>
+        </div>
+        <div class="skill-box">
+            <h4>[02] Backend & Web Dev</h4>
+            <div class="skill-tags">
+                <span class="tag">PHP</span>
+                <span class="tag">Python (Flask)</span>
+                <span class="tag">HTML5 / CSS3 / JS</span>
+                <span class="tag">Java Web</span>
+            </div>
+        </div>
+        <div class="skill-box">
+            <h4>[03] Network & Cloud</h4>
+            <div class="skill-tags">
+                <span class="tag">CCNA Routing/Switching</span>
+                <span class="tag">Cisco Packet Tracer</span>
+                <span class="tag">AWS EC2 / Apache</span>
+                <span class="tag">Nmap & OWASP</span>
+            </div>
+        </div>
+        <div class="skill-box">
+            <h4>[04] System & Data Analysis</h4>
+            <div class="skill-tags">
+                <span class="tag">UML & DFD</span>
+                <span class="tag">Enterprise Architect</span>
+                <span class="tag">Excel Pivot Table</span>
+                <span class="tag">CRM / ERP Basics</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Kontak Lengkap -->
+    <div class="section-header" id="contact">
+        <span>-- CONNECT & CHANNELS</span>
+        <h2>Kontak & Tautan Profesional</h2>
+    </div>
+
+    <div class="contact-grid">
+        <a href="mailto:shanasha.2004@gmail.com" class="contact-card">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">shanasha.2004@gmail.com</span>
+        </a>
+        <a href="https://github.com/ShanashaAulia" target="_blank" class="contact-card">
+            <span class="contact-label">GitHub Repository</span>
+            <span class="contact-value">github.com/ShanashaAulia</span>
+        </a>
+        <a href="https://medium.com" target="_blank" class="contact-card">
+            <span class="contact-label">Medium Technical Blog</span>
+            <span class="contact-value">Shanasha Aulia (Medium)</span>
+        </a>
+        <a href="https://shnshx.blogspot.com" target="_blank" class="contact-card">
+            <span class="contact-label">Personal Web / Blog</span>
+            <span class="contact-value">shnshx.blogspot.com</span>
+        </a>
+    </div>
+</div>
+
+<footer>
+    <div>© 2026 Shanasha Aulia • Database, Web & Network Engineering Portfolio</div>
+</footer>
+
+<script>
+    // Animasi Canvas Node Relasi Jaringan & Database
+    const canvas = document.getElementById('dbCanvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i++) {
+        nodes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: (Math.random() - 0.5) * 0.6,
+            radius: Math.random() * 2 + 1.5
+        });
+    }
+
+    function animateNodes() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        nodes.forEach((node, i) => {
+            node.x += node.vx;
+            node.y += node.vy;
+
+            if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+            if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#06b6d4';
+            ctx.fill();
+
+            for (let j = i + 1; j < nodes.length; j++) {
+                const dx = node.x - nodes[j].x;
+                const dy = node.y - nodes[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 130) {
+                    ctx.beginPath();
+                    ctx.moveTo(node.x, node.y);
+                    ctx.lineTo(nodes[j].x, nodes[j].y);
+                    ctx.strokeStyle = `rgba(6, 182, 212, ${1 - dist / 130})`;
+                    ctx.lineWidth = 0.7;
+                    ctx.stroke();
+                }
+            }
+        });
+        requestAnimationFrame(animateNodes);
+    }
+    animateNodes();
+</script>
+
+</body>
+</html>
